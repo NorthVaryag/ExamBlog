@@ -1,0 +1,11 @@
+{% extends 'layout/base.html.twig' %}
+
+{% block content %}
+<h1 class="h2 mb-4">Последние статьи</h1>
+{% for article in articles %}
+    {% include 'partials/article_card.html.twig' %}
+{% else %}
+    <p class="text-muted">Пока нет опубликованных статей.</p>
+{% endfor %}
+{% include 'partials/pagination.html.twig' %}
+{% endblock %}

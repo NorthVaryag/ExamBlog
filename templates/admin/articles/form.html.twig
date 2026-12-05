@@ -1,0 +1,98 @@
+{% extends 'layout/admin.html.twig' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">{{ article ? 'Редактирование статьи' : 'Новая статья' }}</h1>
+    <a href="/admin/articles" class="btn btn-outline-secondary">К списку</a>
+</div>
+
+{% if errors %}<div class="alert alert-danger">Исправьте ошибки в форме.</div>{% endif %}
+
+<form method="post" action="{{ action }}" enctype="multipart/form-data" novalidate>
+    {{ csrf_field() }}
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="mb-3">
+                <label for="title" class="form-label">Заголовок *</label>
+                <input type="text" id="title" name="title" class="form-control{% if errors.title is defined %} is-invalid{% endif %}" value="{{ form.title }}" maxlength="255" required>
+                {% if errors.title is defined %}<div class="invalid-feedback">{{ errors.title }}</div>{% endif %}
+            </div>
+            <div class="mb-3">
+                <label for="slug" class="form-label">Slug</label>
+                <input type="text" id="slug" name="slug" class="form-control{% if errors.slug is defined %} is-invalid{% endif %}" value="{{ form.slug }}" maxlength="255" placeholder="Сформируется из заголовка, если оставить пустым">
+                {% if errors.slug is defined %}<div class="invalid-feedback">{{ errors.slug }}</div>{% endif %}
+            </div>
+            <div class="mb-3">
+                <label for="excerpt" class="form-label">Анонс</label>
+                <textarea id="excerpt" name="excerpt" rows="3" class="form-control">{{ form.excerpt }}</textarea>
+            </div>
+            <div class="mb-3">
+                <label for="content" class="form-label">Текст</label>
+                <textarea id="content" name="content" rows="16" class="form-control">{{ form.content }}</textarea>
+                <div class="form-text">Абзацы разделяются пустой строкой.</div>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="mb-3">
+                <label for="status" class="form-label">Статус</label>
+                <select id="status" name="status" class="form-select{% if errors.status is defined %} is-invalid{% endif %}">
+                    {% for status in statuses %}
+                    <option value="{{ status.value }}"{% if form.status == status.value %} selected{% endif %}>{{ status.label }}</option>
+                    {% endfor %}
+                </select>
+                {% if errors.status is defined %}<div class="invalid-feedback">{{ errors.status }}</div>{% endif %}
+            </div>
+            <div class="mb-3">
+                <label for="published_at" class="form-label">Дата публикации</label>
+                <input type="datetime-local" id="published_at" name="published_at" class="form-control{% if errors.published_at is defined %} is-invalid{% endif %}" value="{{ form.published_at }}">
+                {% if errors.published_at is defined %}<div class="invalid-feedback">{{ errors.published_at }}</div>{% endif %}
+            </div>
+            <div class="mb-3">
+                <label for="cover" class="form-label">Обложка</label>
+                {% if article and article.coverPath %}
+                <div class="mb-2">
+                    <img src="{{ article.coverPath }}" class="admin-cover-preview img-thumbnail" alt="Текущая обложка">
+                    <div class="form-check mt-2">
+                        <input class="form-check-input" type="checkbox" id="remove_cover" name="remove_cover" value="1"{% if form.remove_cover %} checked{% endif %}>
+                        <label class="form-check-label" for="remove_cover">Удалить обложку</label>
+                    </div>
+                </div>
+                {% endif %}
+                <input type="file" id="cover" name="cover" class="form-control{% if errors.cover is defined %} is-invalid{% endif %}" accept="image/jpeg,image/png,image/webp,image/gif">
+                {% if errors.cover is defined %}<div class="invalid-feedback">{{ errors.cover }}</div>{% endif %}
+            </div>
+            <div class="mb-3">
+                <span class="form-label d-block">Категории</span>
+                <div class="border rounded p-2 checkbox-scroll bg-white">
+                    {% for category in categories %}
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="category_ids[]" value="{{ category.id }}" id="cat{{ category.id }}"{% if category.id in form.category_ids %} checked{% endif %}>
+                        <label class="form-check-label" for="cat{{ category.id }}">{{ category.name }}</label>
+                    </div>
+                    {% else %}
+                    <span class="text-muted small">Категорий пока нет.</span>
+                    {% endfor %}
+                </div>
+            </div>
+            <div class="mb-3">
+                <span class="form-label d-block">Теги</span>
+                <div class="border rounded p-2 checkbox-scroll bg-white">
+                    {% for tag in tags %}
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="tag_ids[]" value="{{ tag.id }}" id="tag{{ tag.id }}"{% if tag.id in form.tag_ids %} checked{% endif %}>
+                        <label class="form-check-label" for="tag{{ tag.id }}">{{ tag.name }}</label>
+                    </div>
+                    {% else %}
+                    <span class="text-muted small">Тегов пока нет.</span>
+                    {% endfor %}
+                </div>
+                <input type="text" name="new_tags" class="form-control mt-2" value="{{ form.new_tags }}" placeholder="Новые теги через запятую">
+            </div>
+        </div>
+    </div>
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Сохранить</button>
+        <a href="/admin/articles" class="btn btn-outline-secondary">Отмена</a>
+    </div>
+</form>
+{% endblock %}

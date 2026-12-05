@@ -1,0 +1,60 @@
+{% extends 'layout/admin.html.twig' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+    <h1 class="h3 mb-0">Статьи</h1>
+    <a href="/admin/articles/create" class="btn btn-primary">Новая статья</a>
+</div>
+
+<form method="get" action="/admin/articles" class="row g-2 mb-3">
+    <div class="col-md-4">
+        <input type="search" class="form-control" name="q" value="{{ filter.q }}" placeholder="Поиск по заголовку" maxlength="100">
+    </div>
+    <div class="col-md-3">
+        <select name="status" class="form-select" aria-label="Статус">
+            <option value="">Все статусы</option>
+            {% for status in statuses %}
+            <option value="{{ status.value }}"{% if filter.status == status.value %} selected{% endif %}>{{ status.label }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-outline-secondary">Применить</button>
+        <a href="/admin/articles" class="btn btn-link">Сбросить</a>
+    </div>
+</form>
+
+<div class="table-responsive">
+    <table class="table table-hover align-middle bg-white">
+        <thead>
+        <tr>
+            <th>Заголовок</th>
+            <th>Статус</th>
+            <th>Публикация</th>
+            <th>Обновлено</th>
+            <th class="text-end">Действия</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for article in articles %}
+        <tr>
+            <td><a href="/admin/articles/{{ article.id }}/edit">{{ article.title }}</a><div class="small text-muted">/post/{{ article.slug }}</div></td>
+            <td><span class="badge text-bg-{{ article.status.badge }}">{{ article.status.label }}</span></td>
+            <td>{{ article.publishedAt ? article.publishedAt|date('d.m.Y H:i') : '—' }}</td>
+            <td>{{ article.updatedAt|date('d.m.Y H:i') }}</td>
+            <td class="text-end text-nowrap">
+                <a href="/admin/articles/{{ article.id }}/edit" class="btn btn-sm btn-outline-primary">Изменить</a>
+                <form method="post" action="/admin/articles/{{ article.id }}/delete" class="d-inline" onsubmit="return confirm('Удалить статью?');">
+                    {{ csrf_field() }}
+                    <button type="submit" class="btn btn-sm btn-outline-danger">Удалить</button>
+                </form>
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5" class="text-center text-muted py-4">Статьи не найдены.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% include 'partials/pagination.html.twig' %}
+{% endblock %}

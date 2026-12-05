@@ -1,0 +1,33 @@
+{% extends 'layout/admin.html.twig' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">{{ plural }}</h1>
+    <a href="{{ base }}/create" class="btn btn-primary">Добавить</a>
+</div>
+<div class="table-responsive">
+    <table class="table table-hover align-middle bg-white">
+        <thead>
+        <tr><th>Название</th><th>Slug</th><th>Обновлено</th><th class="text-end">Действия</th></tr>
+        </thead>
+        <tbody>
+        {% for item in items %}
+        <tr>
+            <td><a href="{{ base }}/{{ item.id }}/edit">{{ item.name }}</a></td>
+            <td class="text-muted">{{ item.slug }}</td>
+            <td>{{ item.updatedAt|date('d.m.Y H:i') }}</td>
+            <td class="text-end text-nowrap">
+                <a href="{{ base }}/{{ item.id }}/edit" class="btn btn-sm btn-outline-primary">Изменить</a>
+                <form method="post" action="{{ base }}/{{ item.id }}/delete" class="d-inline" onsubmit="return confirm('Удалить запись? Статьи сохранятся.');">
+                    {{ csrf_field() }}
+                    <button type="submit" class="btn btn-sm btn-outline-danger">Удалить</button>
+                </form>
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="4" class="text-center text-muted py-4">Записей пока нет.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

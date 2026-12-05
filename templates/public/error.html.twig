@@ -1,0 +1,11 @@
+{% extends 'layout/base.html.twig' %}
+
+{% block content %}
+<div class="text-center py-5">
+    <h1 class="display-1">{{ code }}</h1>
+    <p class="lead">{{ title }}</p>
+    {% if message %}<p class="text-muted">{{ message }}</p>{% endif %}
+    {% if debug %}<pre class="text-start small bg-light border p-3 overflow-auto">{{ debug }}</pre>{% endif %}
+    <a href="/" class="btn btn-primary">На главную</a>
+</div>
+{% endblock %}

@@ -1,0 +1,23 @@
+<article class="card mb-4 shadow-sm">
+    {% if article.coverPath %}
+    <a href="/post/{{ article.slug }}"><img src="{{ article.coverPath }}" class="card-img-top" alt="{{ article.title }}" loading="lazy"></a>
+    {% endif %}
+    <div class="card-body">
+        <h2 class="h4 card-title"><a class="text-decoration-none" href="/post/{{ article.slug }}">{{ article.title|highlight(query|default('')) }}</a></h2>
+        <p class="text-muted small mb-2">
+            <time datetime="{{ article.displayDate|date('c') }}">{{ article.displayDate|date('d.m.Y') }}</time>
+            {% for category in article.categories %}
+            <a class="badge text-bg-primary text-decoration-none" href="/category/{{ category.slug }}">{{ category.name }}</a>
+            {% endfor %}
+        </p>
+        <p class="card-text">{{ summary(article, 260)|highlight(query|default('')) }}</p>
+        {% if article.tags %}
+        <p class="mb-2">
+            {% for tag in article.tags %}
+            <a class="badge text-bg-light border text-decoration-none" href="/tag/{{ tag.slug }}">#{{ tag.name }}</a>
+            {% endfor %}
+        </p>
+        {% endif %}
+        <a href="/post/{{ article.slug }}" class="btn btn-outline-primary btn-sm">Читать далее</a>
+    </div>
+</article>

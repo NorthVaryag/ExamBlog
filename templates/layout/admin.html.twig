@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ meta.title|default('Админ-панель') }}</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/assets/css/app.css" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand" href="/admin/articles">{{ site.name }} · админка</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#adminNav" aria-controls="adminNav" aria-expanded="false" aria-label="Меню">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="adminNav">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item"><a class="nav-link" href="/admin/articles">Статьи</a></li>
+                <li class="nav-item"><a class="nav-link" href="/admin/categories">Категории</a></li>
+                <li class="nav-item"><a class="nav-link" href="/admin/tags">Теги</a></li>
+                <li class="nav-item"><a class="nav-link" href="/" target="_blank" rel="noopener">Сайт</a></li>
+            </ul>
+            <form method="post" action="/admin/logout" class="d-flex align-items-center gap-2">
+                {{ csrf_field() }}
+                <span class="navbar-text">{{ admin_name() }}</span>
+                <button type="submit" class="btn btn-outline-light btn-sm">Выйти</button>
+            </form>
+        </div>
+    </div>
+</nav>
+<main class="container py-4">
+    {% include 'partials/flash.html.twig' %}
+    {% block content %}{% endblock %}
+</main>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

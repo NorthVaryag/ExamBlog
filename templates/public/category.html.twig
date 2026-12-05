@@ -1,0 +1,12 @@
+{% extends 'layout/base.html.twig' %}
+
+{% block content %}
+<h1 class="h2 mb-2">Категория: {{ category.name }}</h1>
+{% if category.description %}<p class="text-muted mb-4">{{ category.description }}</p>{% endif %}
+{% for article in articles %}
+    {% include 'partials/article_card.html.twig' %}
+{% else %}
+    <p class="text-muted">В этой рубрике пока нет статей.</p>
+{% endfor %}
+{% include 'partials/pagination.html.twig' %}
+{% endblock %}

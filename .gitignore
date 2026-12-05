@@ -1,0 +1,16 @@
+# Секреты и локальные конфиги
+.env
+.env.*
+!.env.example
+
+# Зависимости Composer
+/vendor/
+
+# Кэш, логи и временные файлы (если var/ используется под кэш/логи)
+/var/*
+!/var/.gitkeep
+
+# IDE и система
+/.idea/
+.DS_Store
+Thumbs.db

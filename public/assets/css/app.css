@@ -1,0 +1,33 @@
+body {
+    background-color: #f8f9fa;
+}
+
+.article-cover {
+    max-height: 420px;
+    width: 100%;
+    object-fit: cover;
+}
+
+.card-img-top {
+    max-height: 320px;
+    object-fit: cover;
+}
+
+.article-content p {
+    line-height: 1.75;
+    margin-bottom: 1.1rem;
+}
+
+.admin-cover-preview {
+    max-width: 240px;
+    height: auto;
+}
+
+.checkbox-scroll {
+    max-height: 180px;
+    overflow-y: auto;
+}
+
+mark {
+    padding: 0 0.15em;
+}

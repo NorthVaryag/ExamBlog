@@ -1,0 +1,38 @@
+{% extends 'layout/base.html.twig' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <article>
+            <h1 class="mb-3">{{ article.title }}</h1>
+            <p class="text-muted small">
+                <time datetime="{{ article.displayDate|date('c') }}">{{ article.displayDate|date('d.m.Y H:i') }}</time>
+                {% if article.authorName %} · {{ article.authorName }}{% endif %}
+                {% if article.updatedAt|date('U') > article.displayDate|date('U') + 60 %} · обновлено {{ article.updatedAt|date('d.m.Y') }}{% endif %}
+            </p>
+            <p>
+                {% for category in article.categories %}
+                <a class="badge text-bg-primary text-decoration-none" href="/category/{{ category.slug }}">{{ category.name }}</a>
+                {% endfor %}
+                {% for tag in article.tags %}
+                <a class="badge text-bg-light border text-decoration-none" href="/tag/{{ tag.slug }}">#{{ tag.name }}</a>
+                {% endfor %}
+            </p>
+            {% if article.coverPath %}
+            <img src="{{ article.coverPath }}" class="article-cover rounded mb-4" alt="{{ article.title }}">
+            {% endif %}
+            <div class="article-content">{{ article.content|paragraphs }}</div>
+        </article>
+
+        {% if related %}
+        <hr class="my-5">
+        <h2 class="h4 mb-3">Другие статьи</h2>
+        <ul class="list-unstyled">
+            {% for item in related %}
+            <li class="mb-2"><a href="/post/{{ item.slug }}">{{ item.title }}</a> <span class="text-muted small">{{ item.displayDate|date('d.m.Y') }}</span></li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

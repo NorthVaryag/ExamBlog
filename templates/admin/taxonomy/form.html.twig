@@ -1,0 +1,43 @@
+{% extends 'layout/admin.html.twig' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">{{ plural }}: {{ entity ? 'редактирование' : 'создание' }}</h1>
+    <a href="{{ base }}" class="btn btn-outline-secondary">К списку</a>
+</div>
+<form method="post" action="{{ action }}" novalidate>
+    {{ csrf_field() }}
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="mb-3">
+                <label for="name" class="form-label">Название *</label>
+                <input type="text" id="name" name="name" class="form-control{% if errors.name is defined %} is-invalid{% endif %}" value="{{ form.name }}" maxlength="255" required>
+                {% if errors.name is defined %}<div class="invalid-feedback">{{ errors.name }}</div>{% endif %}
+            </div>
+            <div class="mb-3">
+                <label for="slug" class="form-label">Slug</label>
+                <input type="text" id="slug" name="slug" class="form-control{% if errors.slug is defined %} is-invalid{% endif %}" value="{{ form.slug }}" maxlength="255" placeholder="Сформируется из названия, если оставить пустым">
+                {% if errors.slug is defined %}<div class="invalid-feedback">{{ errors.slug }}</div>{% endif %}
+            </div>
+            <div class="mb-3">
+                <label for="description" class="form-label">Описание</label>
+                <textarea id="description" name="description" rows="4" class="form-control">{{ form.description }}</textarea>
+            </div>
+            <div class="mb-3">
+                <label for="meta_title" class="form-label">Meta title</label>
+                <input type="text" id="meta_title" name="meta_title" class="form-control{% if errors.meta_title is defined %} is-invalid{% endif %}" value="{{ form.meta_title }}" maxlength="255">
+                {% if errors.meta_title is defined %}<div class="invalid-feedback">{{ errors.meta_title }}</div>{% endif %}
+            </div>
+            <div class="mb-3">
+                <label for="meta_description" class="form-label">Meta description</label>
+                <input type="text" id="meta_description" name="meta_description" class="form-control{% if errors.meta_description is defined %} is-invalid{% endif %}" value="{{ form.meta_description }}" maxlength="512">
+                {% if errors.meta_description is defined %}<div class="invalid-feedback">{{ errors.meta_description }}</div>{% endif %}
+            </div>
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary">Сохранить</button>
+                <a href="{{ base }}" class="btn btn-outline-secondary">Отмена</a>
+            </div>
+        </div>
+    </div>
+</form>
+{% endblock %}
